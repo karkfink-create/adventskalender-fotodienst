@@ -24,13 +24,14 @@ footer{padding:12px;background:#081b2dbb}
 @media(min-width:700px){.grid{grid-template-columns:repeat(6,1fr)}}
 @media(max-width:380px){.grid{gap:12px}}
 </style>
+<script data-goatcounter="https://fotodienst-helgoland.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
 <header><h1>🎄 Foto Dienst Helgoland 🎄</h1><p>Unser Adventskalender 2026</p></header>
 <p class="notice">Jeden Tag ab dem 1. Dezember öffnet sich eine neue Weihnachtskugel! Alle Sonderangebote gelten ab ihrem jeweiligen Kalendertag bis zum 31.12.2026, solange der Vorrat reicht. Angebote im Geschäft vorzeigen.</p>
 <main class="grid" id="grid"></main>
 <dialog id="popup"><div class="sprig" aria-hidden="true">🌲 🎀 🌲</div><h2 id="heading"></h2><div class="divider"></div><div id="offer"></div><button id="close" type="button">Schließen</button></dialog>
-<footer>Foto Dienst Helgoland · Frohe Adventszeit!</footer>
+<footer>Foto Dienst Helgoland · Frohe Adventszeit!<details style="font-size:12px;margin-top:8px"><summary>Hinweis zur Besucherstatistik</summary>Wir nutzen GoatCounter zur Reichweitenmessung ohne Tracking-Cookies. Erfasst werden Seitenaufrufe und Öffnungen freigeschalteter Türchen. Weitere Informationen: <a style="color:inherit" href="https://www.goatcounter.com/privacy" target="_blank" rel="noopener noreferrer">Datenschutz bei GoatCounter</a>.</details></footer>
 <script>
 const offers = [
   ['Helgoland-Strickmütze','7,95 €'],
@@ -83,6 +84,9 @@ offers.forEach(([name, price], i) => {
       heading.textContent = 'Türchen ' + day;
              offer.textContent = 'Dieses Türchen öffnet sich am ' + day + '. Dezember 2026.';} else {
       heading.textContent = day + '. Dezember';
+      if (window.goatcounter && typeof window.goatcounter.count === 'function') {
+        window.goatcounter.count({path: 'tuerchen-' + String(day).padStart(2, '0'), title: 'Türchen ' + day + ' – ' + name, event: true});
+      }
              offer.replaceChildren();
        if (day === 24) {
          const greeting = document.createElement('p'); greeting.className = 'greeting'; greeting.textContent = name; offer.appendChild(greeting);
